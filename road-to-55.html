@@ -290,7 +290,7 @@
 
     <div class="closed-card" id="closedCard" style="display:none;">
       <strong id="closedTitle">Entries aren't open yet</strong>
-      <p id="closedBody">Entries open November 1, 2026 and close November 15, 2026. Come back then to lock in your picks.</p>
+      <p id="closedBody">Entries open November 1, 2026 and close November 30, 2026. Come back then to lock in your picks.</p>
     </div>
 
     <div class="track-card">
@@ -415,9 +415,9 @@ const saveEntryFn = httpsCallable(functions, "saveRoad55Entry");
 
 const WEIGHTS = [125,133,141,149,157,165,174,184,197,285];
 // Entry window in Eastern Time, with explicit offsets so every visitor sees the same instants
-// (Nov 1 12:00 AM EDT -> Nov 15 11:59:59 PM EST; DST ends Nov 1 at 2 AM). Must match ENTRY_OPEN/ENTRY_CLOSE in functions/index.js.
+// (Nov 1 12:00 AM EDT -> Nov 30 11:59:59 PM EST, extended from Nov 15; DST ends Nov 1 at 2 AM). Must match ENTRY_OPEN/ENTRY_CLOSE in functions/index.js.
 const ENTRY_OPEN = new Date("2026-11-01T00:00:00-04:00");
-const ENTRY_CLOSE = new Date("2026-11-15T23:59:59-05:00");
+const ENTRY_CLOSE = new Date("2026-11-30T23:59:59-05:00");
 
 let wrestlerDB = []; // flat: [{name, weight, school, active}]
 let state = {}; // { [weight]: { name, confidence } }
@@ -466,7 +466,7 @@ function applyWindowUI() {
   } else if (now > ENTRY_CLOSE) {
     badge.textContent = '📅 Entries closed · Results after NCAAs, March 2027';
   } else {
-    badge.textContent = '📅 Entries close Nov 15, 2026';
+    badge.textContent = '📅 Entries close Nov 30, 2026';
   }
   document.getElementById('entryNameInput').disabled = !isOpen();
   document.getElementById('entryPasswordInput').disabled = !isOpen();
@@ -606,7 +606,7 @@ async function loadExistingEntry() {
         state[p.weight] = { name: p.name, confidence: p.confidence };
       }
     });
-    showStatus('Loaded your saved card — edit anytime before Nov 15.', 'success');
+    showStatus('Loaded your saved card — edit anytime before Nov 30.', 'success');
     setTimeout(hideStatus, 4000);
   } catch (e) {
     console.warn('Could not load existing entry:', e);
